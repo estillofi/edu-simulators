@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Одночлены — тренажёр 7 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=STIX+Two+Text:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#F1F3F5;--card:#FFFFFF;--ink:#1B3A52;--text:#466983;--muted:#8E9FAB;--line:#E0E4E8;
+  --teal:#00A3B9;--teal-ink:#007F91;--teal-soft:#E3F5F8;--orange:#FF5B00;--orange-soft:#FFF0E6;
+  --ok:#1E8E5A;--ok-soft:#E5F5EC;--warn:#C2410C;--warn-soft:#FFF1E8;
+  --font:"Raleway",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --math:"STIX Two Text","Cambria Math",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1B26;--card:#142636;--ink:#E8F0F5;--text:#A9BFCE;--muted:#6F8797;--line:#24394B;
+  --teal:#2BC3D6;--teal-ink:#5ED6E5;--teal-soft:#123A45;--orange:#FF7A2E;--orange-soft:#3A2618;
+  --ok:#4CC38A;--ok-soft:#173528;--warn:#FF9157;--warn-soft:#3A2416;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1B26;--card:#142636;--ink:#E8F0F5;--text:#A9BFCE;--muted:#6F8797;--line:#24394B;
+  --teal:#2BC3D6;--teal-ink:#5ED6E5;--teal-soft:#123A45;--orange:#FF7A2E;--orange-soft:#3A2618;
+  --ok:#4CC38A;--ok-soft:#173528;--warn:#FF9157;--warn-soft:#3A2416;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--font);font-variant-numeric:lining-nums}
+.page{padding-inline:clamp(10px,1.6vw,20px);padding-block:14px 150px;display:grid;gap:14px;max-width:1180px;margin:0 auto}
+.brand{margin:0 0 6px;color:var(--ink);font-weight:800;font-size:15px}
+.eyebrow{margin:0;color:var(--teal-ink);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:2px 0 0;color:var(--ink);font-weight:800;font-size:clamp(26px,4vw,38px);line-height:1.1}
+.lead{margin:6px 0 0;max-width:760px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:0;border-radius:32px;background:var(--card);color:var(--ink);font:700 14px var(--font);padding:8px 14px;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--teal);color:#fff;box-shadow:none}
+.seg{display:inline-flex;gap:4px;background:var(--card);border-radius:32px;padding:4px;box-shadow:0 0 0 1px var(--line)}
+.seg button{border:0;background:transparent;color:var(--ink);font:600 14px var(--font);padding:6px 12px;border-radius:32px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-soft);box-shadow:0 0 0 2px var(--teal)}
+.lbl{font-size:13px;color:var(--muted);font-weight:600}
+.status{font-size:13px;color:var(--muted)}
+.status b{color:var(--ink)}
+.work{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) 280px;align-items:start}
+@media (max-width:900px){.work{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:28px;box-shadow:0 0 0 1px var(--line);padding:22px 24px;display:grid;gap:16px;min-width:0}
+@media (max-width:520px){.card{padding:16px}}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted);font-size:13px;font-weight:600}
+.pill{border-radius:32px;padding:3px 10px;background:var(--bg);color:var(--ink)}
+.pill.lv{background:var(--teal-soft);color:var(--teal-ink)}
+.ask{margin:0;color:var(--ink);font-weight:700;font-size:17px}
+.task{font-family:var(--math);font-size:clamp(28px,4.6vw,44px);color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+.task sup{font-size:.6em}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.62em;line-height:1.05;margin:0 .08em}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .12em}
+.answer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.answer label{font:600 26px var(--math);color:var(--ink)}
+.in{flex:1 1 220px;min-width:0;font:600 24px var(--mono);color:var(--ink);background:var(--bg);border:2px solid transparent;border-radius:14px;padding:8px 12px}
+.in.num{flex:0 1 180px}
+.in:focus{outline:none;border-color:var(--teal);background:var(--card)}
+.in[data-state="ok"]{border-color:var(--ok);background:var(--ok-soft)}
+.in[data-state="miss"]{border-color:var(--warn);background:var(--warn-soft)}
+.echo{min-height:1.4em;font:500 20px var(--math);color:var(--muted)}
+.echo b{color:var(--ink);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:32px;background:var(--teal);color:#fff;font:700 15px var(--font);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.btn.next{background:var(--orange)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.fb{border-radius:16px;padding:12px 14px;background:var(--bg);color:var(--ink);font-size:15px}
+.fb:empty{display:none}
+.fb[data-kind="ok"]{background:var(--ok-soft)}
+.fb[data-kind="miss"]{background:var(--warn-soft)}
+.fb[data-kind="info"]{background:var(--teal-soft)}
+.fb .m{font-family:var(--math);font-size:1.12em}
+.typing{font-size:13px;color:var(--muted);margin:0}
+.side{display:grid;gap:14px}
+.score{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.score span{height:12px;border-radius:6px;background:var(--bg)}
+.score span[data-s="ok"]{background:var(--ok)}
+.score span[data-s="help"]{background:var(--teal)}
+.score span[data-s="miss"]{background:var(--warn)}
+.score span[data-s="now"]{box-shadow:inset 0 0 0 2px var(--teal)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.big{font:700 34px var(--mono);color:var(--ink);margin:0}
+.summary ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.note{font-size:13px;color:var(--muted);margin:0}
+details.teacher{background:var(--card);border-radius:28px;box-shadow:0 0 0 1px var(--line);padding:4px 20px}
+details.teacher summary{cursor:pointer;color:var(--ink);font-weight:800;padding:12px 0}
+.log{display:grid;gap:6px;padding:0 0 16px;margin:0;list-style:none;font-size:14px}
+.log code{font:500 12px var(--mono);color:var(--muted)}
+.tag{font-size:12px;font-weight:700;border-radius:32px;padding:2px 8px}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.miss{background:var(--warn-soft);color:var(--warn)}.tag.info{background:var(--teal-soft);color:var(--teal-ink)}
+</style>
+<style>
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:0;border-radius:18px;background:var(--bg);color:var(--ink);font:600 clamp(22px,3.6vw,30px) var(--math);padding:10px 18px;box-shadow:0 0 0 2px transparent;cursor:pointer;min-width:84px}
+.opt[aria-pressed="true"]{background:var(--teal-soft);box-shadow:0 0 0 2px var(--teal)}
+.pair{display:grid;grid-template-columns:auto minmax(0,180px);gap:10px 12px;align-items:center}
+.pair label{font:700 16px var(--font);color:var(--ink)}
+.score{grid-template-columns:repeat(12,1fr)}
+.answer{flex-wrap:nowrap}.answer .in{flex:1 1 auto;width:0;min-width:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="brand">Онлайн-школа Корифей</p>
+    <p class="eyebrow">Алгебра · 7 класс · модуль 5.4 · одночлены</p>
+    <h1>Одночлены</h1>
+    <p class="lead">12 заданий от простого к сложному: что такое одночлен, стандартный вид, коэффициент и степень, умножение, возведение в степень. На каждое задание — три попытки. Если застрял — нажми «Подсказка».</p>
+  </header>
+  <div class="bar"><span class="status" id="status"></span></div>
+  <div class="work">
+    <section class="card" id="main" aria-live="polite"></section>
+    <aside class="side">
+      <section class="card">
+        <div><p class="lbl" style="margin:0 0 6px">Задания</p><div class="score" id="score"></div></div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>с первого раза</span><span><i style="background:var(--teal)"></i>после ошибки или с подсказкой</span><span><i style="background:var(--warn)"></i>не вышло</span></div>
+      </section>
+    </aside>
+  </div>
+  <details class="teacher">
+    <summary>Для учителя: журнал этого ученика</summary>
+    <p class="note" style="margin:0 0 10px">Журнал показывает попытки, подсказки и коды типичных ошибок этой тренировки. При входе по личной ссылке с сервера класса попытки также видны на табло учителя.</p>
+    <ul class="log" id="log"><li>Пока пусто.</li></ul>
+  </details>
+</div>
+<script src="../../shared/kori-trace.js"></script>
+<script src="../../shared/kori-companion.js"></script>
+<script src="bank.js"></script>
+<script>
+(function () {
+"use strict";
+const TRAINER = "math-7/monomials", NODE = "alg7_monomials_5.4 (local)";
+const { TASKS, TITLE, CODES, H, check } = MonoBank;
+const LVL = { choose: 1, standard: 1, degree: 2, multiply: 2, power: 3 };
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const SUPD = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+const pretty = (s) => esc(String(s)).replace(/\^(\d+)/g, (m, d) => [...d].map((c) => SUPD[c]).join("")).replace(/-/g, "−").replace(/\*/g, "·");
+const st = { idx: 0, results: [], errors: {}, done: false };
+const log = [];
+let cur = null;
+
+function startRound() {
+  Object.assign(st, { results: [], errors: {}, done: false });
+  KoriTrace.emit("round_start", { trainer: TRAINER });
+  start(0);
+}
+function start(i) {
+  st.idx = i; const t = TASKS[i];
+  const itemId = `monomials:${t.id}`;
+  cur = { task: t, tries: 0, hints: 0, sel: new Set(), trace: KoriTrace.item({ item_id: itemId, skill: t.skill, node: NODE, level: LVL[t.skill], template: itemId }) };
+  render();
+}
+function renderScore() { $("#score").innerHTML = TASKS.map((_, i) => `<span data-s="${st.results[i] || (i === st.idx && !st.done ? "now" : "")}"></span>`).join(""); }
+function render() {
+  renderScore();
+  const main = $("#main");
+  if (st.done) {
+    const ok = st.results.filter((r) => r === "ok").length, help = st.results.filter((r) => r === "help").length;
+    const errs = Object.entries(st.errors).sort((a, b) => b[1] - a[1]);
+    main.innerHTML = `<div class="summary"><p class="lbl" style="margin:0">Готово</p>
+      <h2 style="margin:4px 0 8px;color:var(--ink);font-size:24px">${ok} из ${TASKS.length} с первого раза${help ? `, ещё ${help} — после ошибки или с подсказкой` : ""}</h2>
+      ${errs.length ? `<p style="margin:0 0 6px;color:var(--ink);font-weight:700">Над чем поработать</p><ul>${errs.map(([c, n]) => `<li>${esc(CODES[c].replace(/ \(local\)/, ""))} — ${n}×</li>`).join("")}</ul>` : ""}</div>
+      <div class="row"><button class="btn next" type="button" id="again">Пройти ещё раз</button></div>`;
+    $("#again").addEventListener("click", startRound);
+    $("#again").focus({ preventScroll: true });
+    if (ok >= 9) KoriCompanion.correct({ levelUp: true });
+    return;
+  }
+  const t = cur.task;
+  let body = "";
+  if (t.skill === "choose") body = `<div class="opts">${t.options.map((o) => `<button type="button" class="opt" data-o="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join("")}</div>`;
+  else if (t.kind === "pair") body = `<div class="task">${pretty(t.expr)}</div><div class="pair"><label for="c">Коэффициент</label><input class="in num" id="c" inputmode="decimal" autocomplete="off"><label for="d">Степень</label><input class="in num" id="d" inputmode="numeric" autocomplete="off"></div>`;
+  else body = `<div class="task">${pretty(t.expr)}</div><div class="answer"><label for="ans">=</label><input class="in" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ответ"></div><div class="echo" id="echo"></div><p class="typing">Пиши как в тетради: −6a²b или -6a^2b. Буквы можно латинские или русские а, х, у.</p>`;
+  main.innerHTML = `<div class="meta"><span class="pill">Задание ${st.idx + 1} из ${TASKS.length}</span><span class="pill lv">${TITLE[t.skill]}</span></div>
+    <p class="ask">${esc(t.ask)}</p>${body}
+    <div class="row"><button class="btn" type="button" id="check">Проверить</button><button class="btn ghost" type="button" id="hint">Подсказка</button><button class="btn next" type="button" id="next" hidden>Дальше</button></div>
+    <p class="fb" id="fb"></p>`;
+  $$(".opt").forEach((b) => b.addEventListener("click", () => { if (!$("#next").hidden) return; const o = b.dataset.o; cur.sel.has(o) ? cur.sel.delete(o) : cur.sel.add(o); b.setAttribute("aria-pressed", cur.sel.has(o)); }));
+  const inp = $("#ans");
+  if (inp) { inp.focus({ preventScroll: true }); inp.addEventListener("input", () => { $("#echo").innerHTML = inp.value.trim() ? `Как я прочитал: <b>${pretty(MonoBank.norm(inp.value))}</b>` : ""; }); }
+  $$(".in").forEach((el) => el.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.isComposing) return;
+    e.preventDefault();
+    if (!e.repeat) ($("#next").hidden ? onCheck() : next());
+  }));
+  if ($("#c")) $("#c").focus({ preventScroll: true });
+  $("#check").addEventListener("click", onCheck);
+  $("#next").addEventListener("click", next);
+  $("#hint").addEventListener("click", onHint);
+}
+function say(kind, html) { const fb = $("#fb"); fb.dataset.kind = kind; fb.innerHTML = html; }
+function answerOf(t) {
+  if (t.skill === "choose") return [...cur.sel];
+  if (t.kind === "pair") return [$("#c").value, $("#d").value];
+  return $("#ans").value;
+}
+function solution(t) {
+  if (t.skill === "choose") return "Одночлены: " + t.correct.map(esc).join(", ");
+  if (t.kind === "pair") return `коэффициент ${String(t.coef).replace("-", "−")}, степень ${t.degree}`;
+  return `${pretty(t.expr)} = ${pretty(t.answer)}`;
+}
+function onHint() {
+  const t = cur.task, steps = [...H[t.skill], t.hint3];
+  if (cur.hints >= steps.length) return;
+  const text = steps[cur.hints++];
+  cur.trace.hint(cur.hints); record("info", t, `подсказка ${cur.hints}`);
+  if (KoriCompanion.quiet) say("info", `<b>Подсказка ${cur.hints}.</b> ${esc(text)}`); else KoriCompanion.hint(text, `Подсказка ${cur.hints} из ${steps.length}`);
+  if (cur.hints >= steps.length) $("#hint").disabled = true;
+}
+function onCheck() {
+  const t = cur.task, raw = answerOf(t);
+  const res = check(t, raw);
+  if (res.state === "format") { say("info", esc(res.msg)); return; } // не попытка
+  cur.tries++;
+  const shown = Array.isArray(raw) ? raw.join(" | ") : raw;
+  cur.trace.attempt({ correct: res.state === "ok", answer: shown, misconception: res.code || null });
+  if (res.state === "ok") { finish(cur.tries === 1 && cur.hints === 0 ? "ok" : "help"); say("ok", `Верно! <span class="m">${solution(t)}</span>`); record("ok", t, shown); mark("ok"); return; }
+  if (res.code) st.errors[res.code] = (st.errors[res.code] || 0) + 1;
+  record("miss", t, shown, res.code); mark("miss");
+  KoriCompanion.wrong();
+  if (cur.tries >= 3) { finish("miss"); say("miss", `${esc(res.msg)}<br><b>Решение:</b> <span class="m">${solution(t)}</span>`); }
+  else say("miss", `${esc(res.msg)} Попробуй ещё раз${cur.tries === 2 ? " — последняя попытка" : ""}.`);
+}
+function mark(s) { $$(".in").forEach((el) => (el.dataset.state = s)); }
+function finish(r) {
+  const keepInputFocus = document.activeElement.matches(".in");
+  st.results[st.idx] = r;
+  cur.trace.end({ result: r });
+  if (r !== "miss") KoriCompanion.correct({ hard: cur.task.skill === "power" && r === "ok" });
+  $("#check").hidden = true; $("#hint").hidden = true; $("#next").hidden = false;
+  $("#next").textContent = st.idx + 1 >= TASKS.length ? "Итоги" : "Дальше";
+  $$(".in").forEach((el) => { el.readOnly = true; });
+  $$(".opt").forEach((el) => { el.disabled = true; });
+  if (!keepInputFocus) $("#next").focus({ preventScroll: true });
+  renderScore();
+}
+function next() {
+  if (st.idx + 1 >= TASKS.length) { st.done = true; KoriTrace.emit("round_end", { results: st.results }); render(); return; }
+  start(st.idx + 1);
+}
+function record(kind, t, text, code = null) {
+  log.push({ kind, t, text, code });
+  $("#log").innerHTML = log.slice(-60).reverse().map((e) => `<li><span class="tag ${e.kind}">${e.kind === "ok" ? "верно" : e.kind === "miss" ? "ошибка" : "подсказка"}</span> №${TASKS.indexOf(e.t) + 1} ${TITLE[e.t.skill]} → ${esc(e.text)}${e.code ? ` <code>${e.code}</code>` : ""}</li>`).join("");
+}
+KoriCompanion.mount({ base: "../../shared/kori/" });
+KoriTrace.init({ trainer: TRAINER, version: "1" }).then(() => {
+  $("#status").innerHTML = KoriTrace.online ? `Ответы видит учитель · <b>${esc(KoriTrace.klass || "без класса")}</b>` : "Режим без учителя: ответы видны только здесь";
+});
+KoriCompanion.welcome("Привет! Я Кори. Если застрянешь — нажми «Подсказка», я помогу.");
+startRound();
+})();
+</script>
+</body>
+</html>

@@ -115,6 +115,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--orange);outlin
 </div>
 <dialog id="dlg"><div class="dlg" id="dlg-body"></div></dialog>
 
+<script src="../math-7/monomials/bank.js"></script>
 <script>
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
@@ -129,8 +130,9 @@ const CODES = {
   substitute_sign: "подстановка без минуса",
   power_is_base_times_exponent: "2⁵ = 10",
   minus_squared: "−2⁴ = 16",
+  ...window.MonoBank?.CODES,
 };
-const SKILL = { like: "подобные", brackets: "скобки", mult: "законы умножения", value: "значение" };
+const SKILL = { like: "подобные", brackets: "скобки", mult: "законы умножения", value: "значение", ...window.MonoBank?.TITLE };
 const LV = { 1: "А", 2: "Б", 3: "В" };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = (v) => (v === null || v === undefined ? "—" : String(Math.round(v * 100) / 100).replace(".", ","));
